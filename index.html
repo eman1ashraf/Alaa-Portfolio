@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alaa Ahmed Fouad - Sports Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --primary-color: #007BFF;
+      --secondary-color: #0056b3;
+      --text-color: #333;
+      --light-color: #f9f9f9;
+      --dark-color: #222;
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      color: var(--text-color);
+      line-height: 1.6;
+      background-color: var(--light-color);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    #home {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(0,123,255,0.1) 0%, rgba(0,86,179,0.1) 100%);
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 1;
+      padding-right: 30px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: var(--dark-color);
+    }
+
+    .hero-text h1 span {
+      color: var(--primary-color);
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: end;
+    }
+
+    .hero-image div {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      border: 3px dashed var(--primary-color);
+      margin-left: auto;
+      background-color: #e0e7ff;
+    }
+
+    .social-icons {
+      margin-top: 30px;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      margin-right: 15px;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      color: var(--secondary-color);
+      transform: translateY(-5px);
+    }
+
+    /* About Section */
+    #about {
+      background-color: white;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-image div {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      border: 3px dashed var(--primary-color);
+      margin: 0 auto;
+      background-color: #e0e7ff;
+    }
+
+    .about-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    /* Education */
+    #education {
+      background-color: #f9f9f9;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background-color: var(--primary-color);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+    }
+
+    .timeline-content {
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline-content h3 {
+      color: var(--primary-color);
+    }
+
+    /* Skills */
+    #skills {
+      background-color: white;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-category {
+      background-color: #f9f9f9;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-category h3 {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .skills-list {
+      list-style: none;
+    }
+
+    .skills-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Contact */
+    #contact {
+      background-color: #f9f9f9;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+    }
+
+    footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Alaa Ahmed Fouad</a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>Hello, I'm <span>Alaa Ahmed Fouad</span></h1>
+        <p>Dedicated and hardworking professional in Sports Management, passionate about building a career that offers learning, growth, and positive impact in the sports field.</p>
+        <div class="social-icons">
+          <a href="mailto:aa3234984@gmail.com"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+201003487810"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-content">
+     
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>I am seeking to work in a long-term job with an organization that provides career advancement, professional experience, and opportunities for success.</p>
+        <p>My experience includes working as a swimming coach, teacher, and public relations specialist in several sports and educational institutions.</p>
+       
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education & Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Bachelor of Sport Management</h3>
+            <p>Faculty of Physical Education for Girls - Alexandria University (2018 - 2022)</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Pre-Masters in Sports Management</h3>
+            <p>Alexandria University (2023 - 2024)</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Work Experience</h3>
+            <ul>
+              <li>Teacher – Omar Ibn Al-Khattab School (2023-2024)</li>
+              <li>Public Relations – Sport & Youth Directorate, Matrouh (2022-2023)</li>
+              <li>Swimming Coach – Klay Sports Academy (2023-2024)</li>
+              <li>Intern – Sport & Youth Directorate, Alexandria (2020-2021)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Courses</h3>
+            <ul>
+              <li>Fundamentals of Digital Transformation – ITTC Matrouh University (2024)</li>
+              <li>Use of Media in Promoting Gender Equality – UNESCO (2023)</li>
+              <li>Public Relations – 2022</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-container">
+        <div class="skill-category">
+          <h3>Technical Skills</h3>
+          <ul class="skills-list">
+            <li>Microsoft Word</li>
+            <li>Microsoft Excel</li>
+            <li>Microsoft PowerPoint</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Soft Skills</h3>
+          <ul class="skills-list">
+            <li>Team Work</li>
+            <li>Communication</li>
+            <li>Problem Solving</li>
+            <li>Hard Working</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Languages</h3>
+          <ul class="skills-list">
+            <li>Arabic</li>
+            <li>English</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Me</h2>
+      <div class="contact-container">
+        <div>
+          <p><i class="fas fa-map-marker-alt"></i> Mersa Matrouh, Alam Al Roam</p>
+          <p><i class="fas fa-envelope"></i> aa3234984@gmail.com</p>
+          <p><i class="fas fa-phone"></i> 01003487810</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 Alaa Ahmed Fouad. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
